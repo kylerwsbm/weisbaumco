@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kyle Weisbaum · AI Consulting &amp; Automation | Weisbaum &amp; Co</title>
+<meta name="description" content="Weisbaum & Co. AI-native systems and workflow design. AI strategy, automation, intelligent systems, and fractional CTO / technical advisory for companies ready to become AI-native." />
+<meta name="author" content="Kyle Weisbaum" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Kyle Weisbaum · AI Consulting & Automation" />
+<meta property="og:description" content="AI-native systems & workflow design. Strategy, automation, and intelligent systems for companies ready to level up." />
+<meta property="og:image" content="assets/headshot.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --bg:#0d0d0f;
+    --bg-2:#131317;
+    --bg-3:#17171c;
+    --ink:#f3f1ee;
+    --muted:#a4a09a;
+    --muted-2:#76726c;
+    --copper:#c08457;
+    --copper-2:#d9a878;
+    --line:rgba(192,132,87,0.22);
+    --line-soft:rgba(255,255,255,0.07);
+    --serif:'Playfair Display',Georgia,serif;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+  .eyebrow{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--copper);font-weight:500;
+  }
+  .serif{font-family:var(--serif)}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(13,13,15,0.72);
+    border-bottom:1px solid var(--line-soft);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.01em}
+  .brand .amp{color:var(--copper)}
+  .nav-links{display:flex;align-items:center;gap:30px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{
+    border:1px solid var(--line);color:var(--copper-2);
+    padding:9px 18px;border-radius:2px;font-size:13px;letter-spacing:.04em;
+    transition:all .2s ease;
+  }
+  .nav-cta:hover{background:var(--copper);color:#0d0d0f;border-color:var(--copper)}
+  .nav-toggle{display:none}
+  @media(max-width:760px){
+    .nav-links a:not(.nav-cta){display:none}
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:140px 0 90px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+  .hero h1{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(38px,5.4vw,64px);line-height:1.04;
+    letter-spacing:-0.01em;margin:22px 0 0;
+  }
+  .hero h1 .accent{color:var(--copper-2);font-style:italic}
+  .hero .sub{
+    font-size:clamp(16px,1.8vw,19px);color:var(--muted);
+    margin:26px 0 0;max-width:520px;font-weight:300;
+  }
+  .hero .role-line{
+    margin-top:20px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted-2);
+  }
+  .hero .role-line b{color:var(--copper)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:14px 26px;border-radius:2px;font-size:14.5px;letter-spacing:.03em;
+    font-weight:400;transition:all .2s ease;
+  }
+  .btn-primary{background:var(--copper);color:#0d0d0f;font-weight:500}
+  .btn-primary:hover{background:var(--copper-2);transform:translateY(-1px)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--copper);color:var(--copper-2)}
+
+  .hero-photo{position:relative}
+  .hero-photo .frame{
+    position:relative;border-radius:4px;overflow:hidden;
+    box-shadow:0 30px 70px -30px rgba(0,0,0,0.8);
+  }
+  .hero-photo img{display:block;width:100%;height:auto;filter:saturate(1.02)}
+  .hero-photo .frame::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 55%,rgba(13,13,15,0.45));
+    pointer-events:none;
+  }
+  .hero-photo .tag{
+    position:absolute;left:-14px;bottom:26px;z-index:2;
+    background:var(--bg-2);border:1px solid var(--line);
+    padding:12px 18px;border-radius:3px;box-shadow:0 14px 30px -16px rgba(0,0,0,.9);
+  }
+  .hero-photo .tag .k{font-family:var(--serif);font-size:16px;font-weight:600}
+  .hero-photo .tag .v{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin-top:2px}
+
+  @media(max-width:860px){
+    header.hero{padding:118px 0 60px}
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .hero-photo{max-width:380px;order:-1}
+  }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{padding:84px 0;position:relative}
+  .sec-head{max-width:680px;margin-bottom:50px}
+  .sec-head h2{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin-top:14px;letter-spacing:-0.01em;
+  }
+  .sec-head p{color:var(--muted);margin-top:16px;font-size:16.5px}
+  .divider{height:1px;background:var(--line-soft)}
+
+  /* ---------- SERVICES ---------- */
+  #services{background:var(--bg-2)}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{
+    background:var(--bg-3);border:1px solid var(--line-soft);
+    border-radius:4px;padding:32px 30px;transition:all .25s ease;
+  }
+  .card:hover{border-color:var(--line);transform:translateY(-3px)}
+  .card .num{font-family:var(--serif);font-size:15px;color:var(--copper);letter-spacing:.1em}
+  .card h3{font-family:var(--serif);font-size:22px;font-weight:600;margin:14px 0 12px}
+  .card p{color:var(--muted);font-size:15px}
+  @media(max-width:720px){.cards{grid-template-columns:1fr}}
+
+  /* ---------- ENGAGEMENTS ---------- */
+  .eng{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .eng-item{padding:30px 26px;border:1px solid var(--line-soft);border-radius:4px;background:var(--bg-2)}
+  .eng-item .lab{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper)}
+  .eng-item h4{font-family:var(--serif);font-size:20px;font-weight:600;margin:12px 0 10px}
+  .eng-item p{color:var(--muted);font-size:14.5px}
+  @media(max-width:760px){.eng{grid-template-columns:1fr}}
+
+  /* ---------- ABOUT ---------- */
+  #about{background:var(--bg-2)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .about-grid p{color:var(--muted);font-size:16.5px;margin-bottom:18px}
+  .about-grid p strong{color:var(--ink);font-weight:500}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:4px;overflow:hidden}
+  .stat{background:var(--bg-3);padding:28px 24px}
+  .stat .big{font-family:var(--serif);font-size:34px;font-weight:600;color:var(--copper-2);line-height:1}
+  .stat .lab{font-size:13px;color:var(--muted);margin-top:10px;letter-spacing:.02em}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:36px}}
+
+  /* ---------- CREDIBILITY ---------- */
+  .cred{text-align:center}
+  .cred .lab{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2)}
+  .logos{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 40px;margin-top:26px}
+  .logos span{font-family:var(--serif);font-size:21px;color:var(--muted);font-weight:500;transition:color .2s}
+  .logos span:hover{color:var(--ink)}
+
+  /* ---------- CONTACT ---------- */
+  #contact{background:linear-gradient(180deg,var(--bg-2),var(--bg));text-align:center}
+  #contact h2{font-family:var(--serif);font-size:clamp(30px,4vw,46px);font-weight:600;margin-top:14px;letter-spacing:-0.01em}
+  #contact p.lead{color:var(--muted);font-size:17px;margin:18px auto 0;max-width:560px}
+  .contact-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:38px}
+  .contact-meta{margin-top:40px;color:var(--muted);font-size:14.5px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px}
+  .contact-meta a:hover{color:var(--copper-2)}
+  .contact-meta .sep{color:var(--muted-2)}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line-soft);padding:34px 0}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+  footer .brand{font-size:18px}
+  footer .small{font-size:13px;color:var(--muted-2)}
+  footer .fl{display:flex;gap:22px;font-size:13.5px;color:var(--muted)}
+  footer .fl a:hover{color:var(--copper-2)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Weisbaum <span class="amp">&amp;</span> Co</a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#engagements">Engagements</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="#contact">Let's talk</a>
+    </div>
+  </div>
+</nav>
+
+<a id="top"></a>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">AI Consulting &amp; Automation</div>
+      <h1>Make your business <span class="accent">AI-native.</span></h1>
+      <p class="sub">I help companies automate workflows, build intelligent systems, and turn data into decisions.</p>
+      <div class="role-line"><b>Consulting</b> · <b>Technical Leadership</b> · <b>Advisory</b></div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Book a conversation</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/kweisbaum" target="_blank" rel="noopener">View LinkedIn &rarr;</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="frame">
+        <img src="assets/headshot.jpg" alt="Kyle Weisbaum, Founder & Principal of Weisbaum & Co" />
+      </div>
+      <div class="tag">
+        <div class="k">Kyle Weisbaum</div>
+        <div class="v">Founder &amp; Principal</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What I do</div>
+      <h2>AI-native systems &amp; workflow design</h2>
+      <p>Practical, production-grade AI work, from the first strategy conversation to systems running in your business.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>AI Strategy &amp; Advisory</h3>
+        <p>Where AI actually moves the needle for your business, and where it doesn't. A clear, prioritized plan with real ROI, not a deck of hype.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Workflow Automation</h3>
+        <p>Eliminate the manual, repetitive work draining your team. I design and build automations that recapture hours and reduce errors.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Intelligent Systems &amp; Data</h3>
+        <p>Custom AI agents, LLM-powered tools, and data pipelines that turn scattered information into decisions you can act on.</p>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <h3>Fractional CTO / Tech Leadership</h3>
+        <p>Senior engineering judgment on demand: architecture, hiring, and roadmap, so you build the right thing the right way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="engagements">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">How we work together</div>
+      <h2>Engagements that fit where you are</h2>
+    </div>
+    <div class="eng">
+      <div class="eng-item">
+        <div class="lab">Project-based</div>
+        <h4>Build something specific</h4>
+        <p>A defined automation, AI tool, or system: scoped, built, and shipped. Clear deliverables, clear price.</p>
+      </div>
+      <div class="eng-item">
+        <div class="lab">Technical Advisory</div>
+        <h4>A senior voice in the room</h4>
+        <p>Ongoing guidance for your team and leadership as you adopt AI: vendor calls, architecture reviews, and direction.</p>
+      </div>
+      <div class="eng-item">
+        <div class="lab">Fractional CTO</div>
+        <h4>Own the tech direction</h4>
+        <p>Embedded technical leadership for companies without a CTO: strategy, execution, and accountability, part-time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">About</div>
+      <h2 class="serif" style="font-size:clamp(28px,3.4vw,40px);font-weight:600;margin:14px 0 22px;letter-spacing:-0.01em;">Engineering depth meets a finance brain.</h2>
+      <p>I'm Kyle Weisbaum, a software engineer who has spent his career at the intersection of <strong>large-scale systems, AI engineering, and finance</strong>.</p>
+      <p>At <strong>Amazon</strong>, I partnered with applied scientists to productionize economic models that drove <strong>$20M+ in annual savings</strong>, built AI-driven automation that recaptured developer time, and architected AWS data pipelines processing <strong>billions of records at petabyte scale</strong>.</p>
+      <p>Before that I worked in investment banking and real estate valuation, and built machine-learning tools at Booz Allen Hamilton. That blend means I don't just build the tech; I understand the business case behind it.</p>
+      <p>Now I bring that to small and mid-sized companies ready to become AI-native: pragmatic, ROI-focused, and built to last.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="big">$20M+</div><div class="lab">Annual savings driven at Amazon</div></div>
+      <div class="stat"><div class="big">PB-scale</div><div class="lab">Data pipelines architected on AWS</div></div>
+      <div class="stat"><div class="big">7+ yrs</div><div class="lab">Building AI, systems &amp; data tools</div></div>
+      <div class="stat"><div class="big">Full-stack</div><div class="lab">Strategy to shipped production systems</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cred">
+  <div class="wrap">
+    <div class="lab">Experience across</div>
+    <div class="logos">
+      <span>Amazon</span>
+      <span>Houlihan Lokey</span>
+      <span>Booz Allen Hamilton</span>
+      <span>Bowery Valuation</span>
+      <span>Virginia Tech</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Let's talk</div>
+    <h2>Ready to become AI-native?</h2>
+    <p class="lead">Whether you have a specific project in mind or just want to figure out where AI fits, let's have a conversation. No jargon, no pressure.</p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="mailto:kyle@weisbaum.co?subject=AI%20Consulting%20Inquiry">Email me &rarr;</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/kweisbaum" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top">Weisbaum <span class="amp">&amp;</span> Co</a>
+    <div class="fl">
+      <a href="mailto:kyle@weisbaum.co">Email</a>
+      <a href="https://www.linkedin.com/in/kweisbaum" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#services">Services</a>
+    </div>
+    <div class="small">© <span id="yr"></span> Weisbaum &amp; Co · AI Consulting &amp; Automation</div>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
