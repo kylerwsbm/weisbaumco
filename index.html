@@ -99,7 +99,8 @@
     .contact { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); align-items:center; gap:52px; }
     .contact-card { padding:30px; background:var(--white); border:1px solid var(--line); border-radius:7px; }
     .contact-card a { margin-top:12px; overflow-wrap:anywhere; }
-    .contact-card .btn { margin-top:0; width:100%; }
+    .contact-card .btn { width:100%; margin-top:0; }
+    .contact-card .btn + .btn { margin-top:10px; }
     .contact-card .email { display:inline-block; text-underline-offset:4px; font-size:14px; }
     .contact-card p { color:var(--muted); font-size:14px; margin-top:12px; }
     .contact-copy { max-width:590px; }
@@ -263,8 +264,8 @@
         </div>
         <div class="contact-card">
           <a class="btn primary" href="mailto:kyle@weisbaum.co?subject=HVAC%20design%20partnership&amp;body=Hi%20Kyle%2C%0A%0AI%27d%20be%20interested%20in%20a%2015-minute%20conversation%20about%20our%20HVAC%20business.%20">Email Kyle to arrange a chat <span aria-hidden="true">→</span></a>
-          <p>Reach me directly at <a class="email" href="mailto:kyle@weisbaum.co">kyle@weisbaum.co</a></p>
-          <a class="email" href="https://www.linkedin.com/in/kweisbaum/" target="_blank" rel="noopener noreferrer">Or send me a message on LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="btn secondary" href="https://www.linkedin.com/in/kweisbaum/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn <span aria-hidden="true">↗</span></a>
+          <p>Direct email: <a class="email" href="mailto:kyle@weisbaum.co">kyle@weisbaum.co</a></p>
         </div>
       </div>
     </section>
